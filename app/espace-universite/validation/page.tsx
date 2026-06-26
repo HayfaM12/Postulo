@@ -1,19 +1,39 @@
-"use client";
 import { PortalShell, PageHead } from "@/components/portal/Shell";
 import { UNI_NAV } from "@/components/portal/configs";
+import { Table } from "@/components/ui/Table";
+import { StatusBadge } from "@/components/ui/Badge";
+import { Avatar } from "@/components/ui/Avatar";
+
+const VALIDATIONS = [
+  { id: "EC-2028", candidate: "Aïcha Diallo", program: "MSc Aeronautical Engineering", uni: "Politecnico di Milano", missing: "Certificat de langue", status: "Manquant", score: 72 },
+  { id: "EC-2041", candidate: "Ahmed Ben Ali", program: "MSc Computer Science & AI", uni: "South Mediterranean University", missing: "Photo d'identité", status: "À examiner", score: 85 },
+  { id: "EC-2039", candidate: "Fatou Ndiaye", program: "BBA International Business", uni: "South Mediterranean University", missing: "Justificatif de fonds", status: "Soumise", score: 88 },
+];
 
 export default function Page() {
   return (
     <PortalShell config={UNI_NAV} title="Validation dossiers" sub="Examen de candidature">
-      <PageHead title="Validation dossiers" desc="Vérification des pièces et décision (accepter / complément / refuser)."/>
-      <div className="card p-6">
-        <h4 className="text-[15px] mb-3">Composition de l'écran</h4>
-        <ul className="list-disc pl-5 space-y-1.5 text-slate text-[14px]">
-          <li>Liste des pièces du dossier + aperçu</li>
-          <li>Synthèse candidat + recommandation IA</li>
-          <li>Popup d'émission de lettre d'admission</li>
-        </ul>
-        <p className="text-muted text-[13px] mt-4">Cet écran est entièrement maquetté et navigable dans le prototype HTML interactif (<code>Educa_Conseil_Prototype.html</code>). Les composants utilisés (Stat, Table, StatusBadge, Avatar, PortalShell) sont déjà disponibles dans <code>/components</code> pour l'implémentation.</p>
+      <PageHead title="Validation dossiers" desc="Vérification des pièces et décisions d'admission." />
+
+      <div className="mb-5">
+        <div className="panel p-6">
+          <h3 className="text-lg font-semibold text-navy mb-2">Dossiers à traiter</h3>
+          <p className="text-sm text-muted">Consultez le statut des pièces requises et les recommandations.</p>
+        </div>
+      </div>
+
+      <div className="panel p-0 overflow-hidden">
+        <Table head={["Réf", "Candidat", "Programme", "État dossier", "Action"]}>
+          {VALIDATIONS.map((item) => (
+            <tr key={item.id} className="hover:bg-surface">
+              <td className="px-4 py-3 border-b border-line text-slate text-sm">{item.id}</td>
+              <td className="px-4 py-3 border-b border-line text-sm text-ink font-semibold flex items-center gap-3"><Avatar name={item.candidate} size={28} />{item.candidate}</td>
+              <td className="px-4 py-3 border-b border-line text-slate text-sm">{item.program}</td>
+              <td className="px-4 py-3 border-b border-line text-sm"><StatusBadge status={item.status} /></td>
+              <td className="px-4 py-3 border-b border-line text-sm font-semibold text-teal cursor-pointer">Voir dossier</td>
+            </tr>
+          ))}
+        </Table>
       </div>
     </PortalShell>
   );
