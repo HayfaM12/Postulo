@@ -1,3 +1,6 @@
+import { clsx, type ClassValue } from 'clsx';
+import { twMerge } from 'tailwind-merge';
+
 /** Dégradé déterministe à partir d'une chaîne (avatars/logos sans image externe). */
 const GRADS: [string, string][] = [
   ["#0F2A43","#0E9F8E"],["#1E4870","#3AAFA9"],["#7A3E8E","#C77D2E"],["#1C5D8C","#2BB3A3"],
@@ -19,3 +22,6 @@ export const STATUS_STYLE: Record<string, string> = {
   "Manquant": "bg-danger-50 text-danger", "À examiner": "bg-info-50 text-info",
   "Nouveau": "bg-[#EEF1F6] text-slate",
 };
+export function cn(...inputs: ClassValue[]) {
+  return twMerge(clsx(inputs));
+}
